@@ -1,0 +1,7 @@
+newmtl pan_motor_gear_0
+Ka 0.32 0.34 0.38
+Kd 0.32 0.34 0.38
+Ks 0.2 0.2 0.2
+Ns 30
+d 1
+

@@ -1,0 +1,19 @@
+# SentrySight simulation image: your Gazebo Harmonic + ROS 2 Jazzy image, plus PX4.
+# The base image is not changed. Built by sentrysight.sh.
+ARG BASE=localhost/spray-sim:gz
+FROM ${BASE}
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git ca-certificates build-essential cmake ninja-build pkg-config \
+      python3-pip python3-yaml python3-numpy python3-matplotlib python3-jinja2 python3-lxml \
+      python3-colcon-common-extensions \
+      ros-jazzy-ament-cmake ros-jazzy-ros2launch ros-jazzy-ros2topic ros-jazzy-ros-gz-bridge \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir --break-system-packages \
+      pymavlink kconfiglib pyros-genmsg jsonschema future packaging toml
+COPY build_px4.sh /usr/local/bin/build_px4.sh
+RUN . /opt/ros/jazzy/setup.sh && bash /usr/local/bin/build_px4.sh /opt/PX4-Autopilot
+ENV PX4_DIR=/opt/PX4-Autopilot
+ENTRYPOINT []
+CMD ["bash"]

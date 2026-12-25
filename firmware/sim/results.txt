@@ -1,0 +1,9 @@
+                                              in beam   worst p95 deg  landing  loss dBnorth err delay err cut: beam   slips
+Ground                                          98.0%   93.4%    2.20    94.9%     0.57     0.12      42ms      0.0%     0.2
+Roof 9 m                                        97.5%   93.4%    2.45    96.6%     0.67     0.14      47ms      0.0%     0.1
+Roof 9 m, strong wind                           97.4%   93.4%    2.71    88.8%     0.69     0.13      44ms      0.0%    45.4
+No clock sync, delay set 70 ms wrong            97.9%   93.7%    2.30    93.9%     0.58     0.17      38ms      0.0%     0.0
+Link equally slow both ways, 150 ms             97.6%   91.8%    3.38    95.8%     0.66     0.15      13ms      0.0%     0.3
+Slow link, 300 ms                               97.5%   92.9%    2.89    96.0%     0.72     0.14      92ms      0.0%     1.0
+Stored setup, north 2 deg + tilt 1 deg off      96.4%   91.9%    4.82    94.8%     1.17     0.18      36ms      0.0%     0.2
+Telemetry cut for 5 s                           97.6%   92.7%    3.03    93.8%     0.65     0.12      41ms     77.5%     0.2

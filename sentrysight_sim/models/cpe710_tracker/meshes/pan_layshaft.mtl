@@ -1,0 +1,21 @@
+newmtl pan_layshaft_0
+Ka 0.01 0.01 0.02
+Kd 0.01 0.01 0.02
+Ks 0.2 0.2 0.2
+Ns 30
+d 1
+
+newmtl pan_layshaft_1
+Ka 0.32 0.34 0.38
+Kd 0.32 0.34 0.38
+Ks 0.2 0.2 0.2
+Ns 30
+d 1
+
+newmtl pan_layshaft_2
+Ka 0.79 0.26 0.01
+Kd 0.79 0.26 0.01
+Ks 0.2 0.2 0.2
+Ns 30
+d 1
+

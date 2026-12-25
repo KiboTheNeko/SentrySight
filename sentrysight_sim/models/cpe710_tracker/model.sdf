@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- Written by tools/make_model.py. Masses and inertias come from cad/mass_properties.json.
+     Model origin = the point where the pan and tilt axes cross. X = tilt axis, Y = beam at zero, Z = pan axis. -->
+<sdf version="1.9">
+  <model name="cpe710_tracker">
+    <self_collide>false</self_collide>
+    <joint name="mast_to_ground" type="fixed"><parent>world</parent><child>mast</child></joint>
+    <link name="mast">
+      <inertial><pose>0.04653 0.00263 -0.41281 0 0 0</pose><mass>3.7418</mass><inertia><ixx>0.061944</ixx><iyy>0.106269</iyy><izz>0.049901</izz><ixy>-4.4e-05</ixy><ixz>0.002364</ixz><iyz>-0.000957</iyz></inertia></inertial>
+      <visual name="mast_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/mast.obj</uri></mesh></geometry></visual>
+      <visual name="mast_cover"><cast_shadows>false</cast_shadows><transparency>0.75</transparency><geometry><mesh><uri>model://cpe710_tracker/meshes/mast_cover.obj</uri></mesh></geometry></visual>
+      <visual name="mast_tube">
+        <pose>0 0 -1.2700 0 0 0</pose>
+        <geometry><cylinder><radius>0.0241</radius><length>1.1400</length></cylinder></geometry>
+        <material><ambient>.6 .6 .65 1</ambient><diffuse>.6 .62 .65 1</diffuse></material>
+      </visual>
+      <collision name="mast_collision"><pose>0 0 -1.120 0 0 0</pose>
+        <geometry><cylinder><radius>0.05</radius><length>1.440</length></cylinder></geometry></collision>
+    </link>
+    <link name="pan">
+      <inertial><pose>0.05109 -0.00249 -0.12571 0 0 0</pose><mass>4.5278</mass><inertia><ixx>0.048386</ixx><iyy>0.235815</iyy><izz>0.19713</izz><ixy>0.00234</ixy><ixz>-0.030705</ixz><iyz>0.000812</iyz></inertia></inertial>
+      <visual name="pan_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/pan.obj</uri></mesh></geometry></visual>
+      <visual name="pan_cover"><cast_shadows>false</cast_shadows><transparency>0.75</transparency><geometry><mesh><uri>model://cpe710_tracker/meshes/pan_cover.obj</uri></mesh></geometry></visual>
+    </link>
+    <link name="tilt">
+      <inertial><pose>0.04824 -0.00211 0.00008 0 0 0</pose><mass>3.3603</mass><inertia><ixx>0.022846</ixx><iyy>0.091002</iyy><izz>0.101004</izz><ixy>-0.000187</ixy><ixz>-0.000104</ixz><iyz>9.8e-05</iyz></inertia></inertial>
+      <visual name="tilt_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/tilt.obj</uri></mesh></geometry></visual>
+      <visual name="beam">
+        <pose>0 0.15 0 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <transparency>0.8</transparency>
+        <geometry><mesh><uri>model://cpe710_tracker/meshes/beam.obj</uri></mesh></geometry>
+        <material><ambient>0.1 0.7 1 1</ambient><diffuse>0.1 0.7 1 1</diffuse></material>
+      </visual>
+    </link>
+    <link name="pan_motor_gear">
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz></inertia></inertial><gravity>false</gravity>
+      <visual name="pan_motor_gear_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/pan_motor_gear.obj</uri></mesh></geometry></visual>
+    </link>
+    <link name="pan_layshaft">
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz></inertia></inertial><gravity>false</gravity>
+      <visual name="pan_layshaft_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/pan_layshaft.obj</uri></mesh></geometry></visual>
+    </link>
+    <link name="tilt_motor_gear">
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz></inertia></inertial><gravity>false</gravity>
+      <visual name="tilt_motor_gear_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/tilt_motor_gear.obj</uri></mesh></geometry></visual>
+    </link>
+    <link name="tilt_layshaft">
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz></inertia></inertial><gravity>false</gravity>
+      <visual name="tilt_layshaft_mesh"><geometry><mesh><uri>model://cpe710_tracker/meshes/tilt_layshaft.obj</uri></mesh></geometry></visual>
+    </link>
+    <joint name="pan_joint" type="revolute"><parent>mast</parent><child>pan</child><pose relative_to="__model__">0.000000 0.000000 0.000000 0 0 0</pose><axis><xyz>0 0 1</xyz><limit><lower>-5.2</lower><upper>5.2</upper></limit><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+    <joint name="tilt_joint" type="revolute"><parent>pan</parent><child>tilt</child><pose relative_to="__model__">0.000000 0.000000 0.000000 0 0 0</pose><axis><xyz>1 0 0</xyz><limit><lower>-1.2</lower><upper>3.3</upper></limit><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+    <joint name="pan_motor_joint" type="revolute"><parent>mast</parent><child>pan_motor_gear</child><pose relative_to="__model__">0.046556 0.025854 0.000000 0 0 0</pose><axis><xyz>0 0 1</xyz><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+    <joint name="pan_layshaft_joint" type="revolute"><parent>mast</parent><child>pan_layshaft</child><pose relative_to="__model__">0.068250 0.000000 0.000000 0 0 0</pose><axis><xyz>0 0 1</xyz><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+    <joint name="tilt_motor_joint" type="revolute"><parent>pan</parent><child>tilt_motor_gear</child><pose relative_to="__model__">0.000000 -0.025854 -0.046556 0 0 0</pose><axis><xyz>1 0 0</xyz><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+    <joint name="tilt_layshaft_joint" type="revolute"><parent>pan</parent><child>tilt_layshaft</child><pose relative_to="__model__">0.000000 0.000000 -0.068250 0 0 0</pose><axis><xyz>1 0 0</xyz><dynamics><damping>0</damping><friction>0</friction></dynamics></axis></joint>
+  </model>
+</sdf>

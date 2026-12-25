@@ -1,0 +1,7 @@
+{
+  "name": "tracker_core",
+  "version": "0.1.0",
+  "description": "SentrySight control core. Plain C++17, no Arduino or Teensy calls, so the simulator runs the same code.",
+  "frameworks": "*",
+  "platforms": "*"
+}

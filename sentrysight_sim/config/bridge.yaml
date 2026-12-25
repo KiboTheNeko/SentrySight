@@ -1,0 +1,9 @@
+# Gazebo topics that appear in ROS 2 (used by launch/sim.launch.py)
+- {ros_topic_name: /clock, gz_topic_name: /world/sentrysight/clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/signal_dbm, gz_topic_name: /sentrysight/signal_dbm, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/pointing_error_deg, gz_topic_name: /sentrysight/pointing_error_deg, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/range_m, gz_topic_name: /sentrysight/range_m, ros_type_name: std_msgs/msg/Float64, gz_type_name: gz.msgs.Double, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/in_beam, gz_topic_name: /sentrysight/in_beam, ros_type_name: std_msgs/msg/Bool, gz_type_name: gz.msgs.Boolean, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/status, gz_topic_name: /sentrysight/status, ros_type_name: std_msgs/msg/String, gz_type_name: gz.msgs.StringMsg, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/joint_states, gz_topic_name: /sentrysight/joint_states, ros_type_name: sensor_msgs/msg/JointState, gz_type_name: gz.msgs.Model, direction: GZ_TO_ROS}
+- {ros_topic_name: /sentrysight/command, gz_topic_name: /sentrysight/command, ros_type_name: std_msgs/msg/String, gz_type_name: gz.msgs.StringMsg, direction: ROS_TO_GZ}

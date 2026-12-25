@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Template. scripts/run_sim.py fills in the marked values from config/scenarios.yaml. -->
+<sdf version="1.9">
+  <world name="sentrysight">
+    <physics type="ode"><max_step_size>0.001</max_step_size><real_time_factor>${rtf}</real_time_factor><real_time_update_rate>${update_rate}</real_time_update_rate></physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <wind><linear_velocity>${wind_x} ${wind_y} 0</linear_velocity></wind>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model><world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>23.7806</latitude_deg><longitude_deg>90.4070</longitude_deg><elevation>8</elevation>
+    </spherical_coordinates>
+
+    <!-- The same systems PX4 loads through its own server.config, minus cameras (nothing here needs a GPU). -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+    <plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer"/>
+
+    <scene><grid>false</grid><ambient>0.5 0.5 0.5 1</ambient><background>0.62 0.78 0.92 1</background><shadows>true</shadows></scene>
+    <light name="sun" type="directional">
+      <pose>0 0 100 0 0 0</pose><cast_shadows>true</cast_shadows><direction>-0.4 0.3 -0.85</direction>
+      <diffuse>0.9 0.9 0.88 1</diffuse><specular>0.2 0.2 0.2 1</specular>
+    </light>
+
+    <model name="ground"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>1 1</size></plane></geometry></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>3000 3000</size></plane></geometry>
+        <material><ambient>0.35 0.45 0.3 1</ambient><diffuse>0.38 0.5 0.32 1</diffuse><specular>0 0 0 1</specular></material></visual>
+    </link></model>
+
+    <model name="landing_pad"><static>true</static><pose>${pad_x} ${pad_y} ${pad_z} 0 0 0</pose><link name="link">
+      <collision name="c"><pose>0 0 0.02 0 0 0</pose><geometry><cylinder><radius>1.2</radius><length>0.04</length></cylinder></geometry></collision>
+      <visual name="ring"><pose>0 0 0.02 0 0 0</pose><geometry><cylinder><radius>1.2</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>.9 .55 .1 1</ambient><diffuse>.95 .55 .1 1</diffuse></material></visual>
+      <visual name="centre"><pose>0 0 0.0215 0 0 0</pose><geometry><cylinder><radius>0.95</radius><length>0.04</length></cylinder></geometry>
+        <material><ambient>.2 .2 .22 1</ambient><diffuse>.2 .2 .22 1</diffuse></material></visual>
+    </link></model>
+
+    <model name="north_arrow"><static>true</static><pose>0 0 0.01 0 0 0</pose><link name="link">
+      <visual name="shaft"><pose>0 6 0 0 0 0</pose><geometry><box><size>0.15 6 0.02</size></box></geometry>
+        <material><ambient>.85 .1 .1 1</ambient><diffuse>.85 .1 .1 1</diffuse></material></visual>
+      <visual name="tip"><pose>0 9.2 0 -1.5708 0 0</pose><geometry><cone><radius>0.4</radius><length>1</length></cone></geometry>
+        <material><ambient>.85 .1 .1 1</ambient><diffuse>.85 .1 .1 1</diffuse></material></visual>
+    </link></model>
+${roof}
+    <include>
+      <uri>model://cpe710_tracker</uri>
+      <name>tracker</name>
+      <pose>0 0 ${axis_z} ${lean_roll} ${lean_pitch} ${mast_yaw}</pose>
+      <plugin filename="SentrySightTracker" name="sentrysight::TrackerSystem">
+${plugin}
+      </plugin>
+    </include>
+  </world>
+</sdf>

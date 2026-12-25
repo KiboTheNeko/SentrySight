@@ -1,0 +1,13 @@
+# CPE710 tracker CAD, design notes (2026-12-24)
+- Both STEP files share one origin: where the pan and tilt axes cross. X = tilt axis, Y = boresight at tilt 0, Z = up. mm.
+- Antenna: 366 W x 280 H x 207 D, 1.10 kg. Estimated from the photo, not measured: dish curve (focal length 150), feed shape, holes (3.2 mm at 7 mm pitch), rear cover, bracket, mass split between parts.
+- Orientation (366 wide, 280 tall) was judged from the photo. TP-Link lists 366 x 280 x 207 as W x D x H on the CPE710 page, but 207 x 280 x 366 as L x W x H for the CPE610. A 90 degree roll still clears the yoke base (192 mm swing, 200 mm available), checked for the reflector swing only.
+- Gears, both axes: module 1.5, 20 deg. 15T->30T (centre 33.75, face 12), 16T->75T (centre 68.25, face 15), ratio 9.375. Pinions shifted +0.12, wheels -0.12, teeth thinned 0.04 mm. Both gears of a pair must use the same convention; four unshifted stock gears also fit the same centres.
+- Changes from SkyLock: tilt axis runs through the dish (20 mm ahead of its vertex) instead of behind it; both gearboxes identical; control box moved to the left arm; two 0.27 kg slotted trim weights replace the 0.43 kg counterweight.
+- Bearings needed: 5 x 6001-2RS, 4 x 688Z (SkyLock list has 4 and 2).
+- Masses: rotating on pan 7.89 kg, moving on tilt 3.36 kg. Inertia about pan axis 0.318 kg m2, about tilt axis 0.0229 kg m2 (SkyLock 0.316 and 0.0426), motor rotor not included. Tilt PID gains need re-tuning.
+- Static offset: head centre of mass is 50 mm toward the tilt motor (3.9 Nm bending on the 12 mm pan shaft). Harmless to pan torque on a level mast.
+- Wind estimate (drag coeff 1.3, moment coeff 0.15, 3.93 Nm available, antenna only): 18 m/s safety factor pan 2.7, tilt 3.1; 25 m/s 1.4 and 1.7. Hand estimate, not CFD.
+- Yoke base starts to enter the edge of the antenna's view below about -30 deg elevation.
+- Screws are plain shanks (no threads); overlap with tapped holes is intended.
+- Update, printing version: gearbox plates, spacers, columns, encoder holders, magnet caps, left tilt bearing housing and covers are now printed PETG/ASA. Masses above include this (solid parts). See stl/PRINT_GUIDE.md.

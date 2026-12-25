@@ -1,0 +1,44 @@
+# Every test flight. "defaults" applies to all of them; each scenario changes only what it names.
+defaults:
+  # --- flight
+  flight: mission          # mission | orbit | overhead | long_range | none
+  # --- where things stand
+  axis_height: 1.84        # m, ground (or roof) to the point where the axes cross
+  roof: 0.0                # m, height of the building under the tracker
+  # --- self-configuration, or a stored one with small leftover errors
+  stored: true
+  stored_north_error_deg: 0.3
+  stored_tilt_error_deg: 0.1
+  # --- telemetry radio
+  delay_down: 0.15         # s, drone to tracker
+  delay_up: 0.05           # s, tracker to drone
+  jitter: 0.02             # s, mean of an exponential tail
+  assumed_delay: 0.15      # s, what the tracker believes before it has measured the delay
+  timesync: true
+  rtk: true
+  cut_at: -1               # s after take-off, -1 = never
+  cut_for: 0
+  # --- CPE710 link budget. Beam: 7 deg across the 366 mm side, 9 deg across the 280 mm side.
+  beam_az_deg: 7
+  beam_el_deg: 9
+  antenna_gain_dbi: 23
+  freq_mhz: 5500
+  tx_power_dbm: 20         # drone radio: assumption
+  drone_gain_dbi: 5        # drone antenna: assumption
+  losses_db: 0
+  fading_db: 1.5
+  min_signal_dbm: -75      # same limit as the SkyLock report
+  signal_works: true
+  # --- weather
+  wind: 5                  # m/s, plus gusts on the panel
+
+scenarios:
+  step_response:   {flight: none, about: "No drone. Both axes jump 5, 30 and 90 degrees: how fast is the drive itself?"}
+  mission:         {flight: mission, stored: false, about: "Finds level and north by itself, then random legs, hover overhead, overhead pass, landing."}
+  orbit:           {flight: orbit, about: "Circles at 10 m/s, 60 m out: steady tracking."}
+  overhead:        {flight: overhead, about: "Six fast passes over the tracker: the hardest geometry."}
+  link_cut:        {flight: orbit, cut_at: 45, cut_for: 5, about: "Telemetry stops for 5 s: hold on by signal strength, then recover."}
+  windy_roof:      {flight: mission, wind: 11, roof: 9, about: "On a 9 m roof in strong wind."}
+  slow_link:       {flight: mission, delay_down: 0.30, about: "300 ms old telemetry; the tracker has to find that out."}
+  plain_gps:       {flight: mission, rtk: false, about: "No RTK: GPS wanders by about 1 m."}
+  long_range:      {flight: long_range, about: "Out to 800 m and back: signal strength against distance."}
